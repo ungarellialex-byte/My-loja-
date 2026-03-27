@@ -1,0 +1,358 @@
+/*
+ * Stylesheet for My Loja Store Clone
+ * Dark theme with teal accent reminiscent of the original My Loja Store app.
+ */
+
+/* CSS variables for easy theme management */
+:root {
+  --bg-color: #121212;
+  --surface-color: #1e1e1e;
+  --card-color: #242424;
+  --accent-color: #009688; /* teal accent similar to original app */
+  --text-color: #e0e0e0;
+  --muted-color: #9e9e9e;
+  --danger-color: #e53935;
+  --header-height: 56px;
+  --nav-height: 64px;
+  --border-radius: 8px;
+  --transition-speed: 0.2s;
+  font-size: 16px;
+}
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Arial", sans-serif;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+/* Page containers */
+#app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  height: 100%;
+}
+
+.page {
+  flex: 1;
+  overflow-y: auto;
+  display: none;
+  padding-bottom: var(--nav-height);
+}
+
+.page.active {
+  display: block;
+}
+
+/* Page headers */
+.page-header {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background-color: var(--surface-color);
+  border-bottom: 1px solid #333;
+}
+
+.page-header h1 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Content section */
+.content {
+  padding: 16px;
+}
+
+/* Bottom navigation */
+.bottom-nav {
+  height: var(--nav-height);
+  background-color: var(--surface-color);
+  border-top: 1px solid #333;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.nav-item {
+  flex: 1;
+  text-align: center;
+  padding: 8px 0;
+  cursor: pointer;
+  color: var(--muted-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition-speed);
+}
+
+.nav-item.active {
+  color: var(--accent-color);
+}
+
+.nav-item .material-icons {
+  font-size: 24px;
+}
+
+.nav-item .label {
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 16px;
+  margin: 4px;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color var(--transition-speed);
+}
+
+.btn.primary {
+  background-color: var(--accent-color);
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background-color: #00796b;
+}
+
+.btn.danger {
+  background-color: var(--danger-color);
+  color: #fff;
+}
+
+.btn.danger:hover {
+  background-color: #c62828;
+}
+
+/* Small buttons used inside tables (e.g., quantity controls) */
+.btn.small {
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  margin: 0 2px;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+
+th, td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+}
+
+th {
+  font-weight: 600;
+  background-color: var(--surface-color);
+}
+
+tr:hover {
+  background-color: #1a1a1a;
+}
+
+/* Sales controls */
+.sales-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+select, input[type="text"], input[type="number"] {
+  background-color: var(--card-color);
+  border: 1px solid #333;
+  color: var(--text-color);
+  padding: 8px;
+  border-radius: var(--border-radius);
+  width: 100%;
+}
+
+input[type="text"]::placeholder, input[type="number"]::placeholder {
+  color: var(--muted-color);
+}
+
+/* Product results */
+.product-results {
+  margin-top: 8px;
+}
+
+.product-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--card-color);
+  padding: 8px 12px;
+  border-radius: var(--border-radius);
+  margin-bottom: 8px;
+}
+
+.product-item .info {
+  flex: 1;
+}
+
+.product-item .name {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.product-item .price {
+  font-size: 0.85rem;
+  color: var(--accent-color);
+}
+
+.product-item .stock {
+  font-size: 0.75rem;
+  color: var(--muted-color);
+}
+
+.product-item .add-btn {
+  background-color: var(--accent-color);
+  border: none;
+  color: #fff;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--transition-speed);
+}
+
+.product-item .add-btn:hover {
+  background-color: #00796b;
+}
+
+/* Cart */
+#cart {
+  margin-top: 16px;
+  background-color: var(--card-color);
+  padding: 12px;
+  border-radius: var(--border-radius);
+}
+
+#cart h2 {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.cart-total {
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: right;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.cart-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Clients modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 16px;
+}
+
+.modal-content {
+  background-color: var(--surface-color);
+  margin: 40px auto;
+  border-radius: var(--border-radius);
+  padding: 16px;
+  max-width: 500px;
+  color: var(--text-color);
+}
+
+.close {
+  font-size: 24px;
+  float: right;
+  cursor: pointer;
+  color: var(--muted-color);
+  transition: color var(--transition-speed);
+}
+
+.close:hover {
+  color: var(--accent-color);
+}
+
+/* Menu list */
+.menu-list li {
+  padding: 12px;
+  background-color: var(--card-color);
+  margin-bottom: 8px;
+  border-radius: var(--border-radius);
+}
+
+/* Dashboard cards */
+.dashboard-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dashboard-card {
+  flex: 1 1 calc(50% - 12px);
+  background-color: var(--card-color);
+  padding: 16px;
+  border-radius: var(--border-radius);
+}
+
+.dashboard-card h3 {
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.dashboard-card p {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--accent-color);
+}
+
+@media (min-width: 600px) {
+  .dashboard-card {
+    flex: 1 1 calc(33.333% - 12px);
+  }
+  .cart-actions {
+    flex-direction: row;
+  }
+}

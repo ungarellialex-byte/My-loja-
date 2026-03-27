@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Loja Store Clone</title>
+  <!-- Import Google Material Icons for nav and UI symbols -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Home / Dashboard Page -->
+    <div id="homePage" class="page active">
+      <header class="page-header">
+        <h1>Início</h1>
+      </header>
+      <section class="content">
+        <div class="dashboard-cards">
+          <!-- Cards will be injected via JS -->
+        </div>
+      </section>
+    </div>
+
+    <!-- Sales (Point of Sale) Page -->
+    <div id="salesPage" class="page">
+      <header class="page-header">
+        <h1>Nova Venda</h1>
+      </header>
+      <section class="content">
+        <div class="sales-controls">
+          <label for="clientSelect">Cliente:</label>
+          <select id="clientSelect"></select>
+        </div>
+        <div class="product-search">
+          <input type="text" id="productSearch" placeholder="Buscar produto...">
+        </div>
+        <div id="productResults" class="product-results"></div>
+        <div id="cart" class="cart">
+          <h2>Carrinho</h2>
+          <table id="cartTable">
+            <thead>
+              <tr><th>Produto</th><th>Qtd</th><th>Preço</th><th>Subtotal</th><th></th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="cart-total">
+            Total: R$ <span id="cartTotal">0,00</span>
+          </div>
+          <div class="cart-actions">
+            <button id="finishCash" class="btn primary">Venda à vista</button>
+            <button id="finishCredit" class="btn danger">Venda fiado</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Products Page -->
+    <div id="productsPage" class="page">
+      <header class="page-header">
+        <h1>Produtos</h1>
+      </header>
+      <section class="content">
+        <table id="productsTable" class="products-table">
+          <thead>
+            <tr><th>Produto</th><th>Estoque</th><th>Níveis de Preço</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- Clients Page -->
+    <div id="clientsPage" class="page">
+      <header class="page-header">
+        <h1>Clientes</h1>
+      </header>
+      <section class="content">
+        <table id="clientsTable" class="clients-table">
+          <thead>
+            <tr><th>Cliente</th><th>Nível</th><th>Dívida</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <!-- Modal for client details -->
+        <div id="clientModal" class="modal">
+          <div class="modal-content">
+            <span id="closeClientModal" class="close">&times;</span>
+            <h2 id="modalClientName">Cliente</h2>
+            <div class="client-details">
+              <p>Nível de preço: <span id="modalClientLevel"></span></p>
+              <!-- current debt value will include currency prefix via JS -->
+              <p>Dívida atual: <span id="modalClientDebt"></span></p>
+              <div id="paymentSection">
+                <input type="number" id="paymentAmount" min="0" step="0.01" placeholder="Valor a receber">
+                <button id="receivePayment" class="btn primary">Receber</button>
+              </div>
+              <h3>Histórico</h3>
+              <ul id="clientHistory"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Menu Page -->
+    <div id="menuPage" class="page">
+      <header class="page-header">
+        <h1>Menu</h1>
+      </header>
+      <section class="content">
+        <ul class="menu-list">
+          <li>Sobre</li>
+          <li>Sair</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <!-- Bottom Navigation -->
+  <nav id="bottomNav" class="bottom-nav">
+    <div class="nav-item active" data-page="homePage">
+      <span class="material-icons">home</span>
+      <span class="label">Início</span>
+    </div>
+    <div class="nav-item" data-page="salesPage">
+      <span class="material-icons">point_of_sale</span>
+      <span class="label">Vendas</span>
+    </div>
+    <div class="nav-item" data-page="productsPage">
+      <span class="material-icons">inventory_2</span>
+      <span class="label">Produtos</span>
+    </div>
+    <div class="nav-item" data-page="clientsPage">
+      <span class="material-icons">people</span>
+      <span class="label">Clientes</span>
+    </div>
+    <div class="nav-item" data-page="menuPage">
+      <span class="material-icons">menu</span>
+      <span class="label">Menu</span>
+    </div>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
